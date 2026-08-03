@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LNMU Sem-IV Routine Maker (Session 2024-28)</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        :root { 
+            --maroon: #800000; 
+            --dark-maroon: #5c0000; 
+            --accent-green: #15803d; 
+            --bg: #f8fafc; 
+            --card-border: #cbd5e1;
+            --text-dark: #0f172a;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: var(--bg); 
+            padding: 12px; 
+            margin: 0; 
+            color: var(--text-dark);
+        }
+
+        .main-card { 
+            max-width: 520px; 
+            margin: auto; 
+            background: white; 
+            padding: 20px; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08); 
+            border: 1px solid var(--card-border);
+        }
+
+        .app-title-container {
+            text-align: center; 
+            border-bottom: 2px solid var(--maroon);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .app-title {
+            color: var(--maroon); 
+            margin: 0;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .app-subtitle {
+            font-size: 12px;
+            font-weight: 700;
+            color: #475569;
+            margin-top: 4px;
+        }
+
+        label { 
+            font-weight: 700; 
+            font-size: 13px; 
+            color: #334155; 
+            display: block;
+            margin-top: 10px;
+        }
+
+        .req { color: #dc2626; font-weight: bold; }
+
+        select, input[list] { 
+            width: 100%; 
+            padding: 10px 12px; 
+            margin: 6px 0 14px 0; 
+            border: 1.5px solid #cbd5e1; 
+            border-radius: 6px; 
+            font-size: 13.5px; 
+            box-sizing: border-box; 
+            background-color: #fff;
+            color: #0f172a;
+            outline: none;
+        }
+
+        select:focus, input[list]:focus { border-color: var(--maroon); }
+
+        .gen-btn { 
+            width: 100%; 
+            background: var(--maroon); 
+            color: white; 
+            border: none; 
+            padding: 12px; 
+            border-radius: 6px; 
+            font-weight: 700; 
+            cursor: pointer; 
+            font-size: 15px; 
+            margin-top: 10px; 
+            transition: background 0.2s;
+        }
+
+        .gen-btn:hover { background: var(--dark-maroon); }
+
+        #routine-image { 
+            display: none; 
+            background: white; 
+            width: 100%; 
+            border: 1px solid #cbd5e1; 
+            position: relative; 
+            margin-top: 20px; 
+            border-radius: 8px; 
+            overflow: hidden; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .card-header { 
+            background: var(--maroon); 
+            color: white; 
+            padding: 12px 15px; 
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 3px solid #4a0000;
+        }
+
+        .header-logo {
+            width: 42px;
+            height: 42px;
+            background: white;
+            border-radius: 50%;
+            padding: 2px;
+            pointer-events: none;
+        }
+
+        .header-text {
+            text-align: center;
+            flex-grow: 1;
+            padding: 0 8px;
+        }
+
+        .card-body { padding: 16px; }
+
+        .memo-bar {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            font-weight: 700;
+            color: #475569;
+            background: #f1f5f9;
+            padding: 6px 10px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .centre-box { 
+            background: #fff5f5; 
+            border: 1px dashed var(--maroon); 
+            padding: 10px; 
+            margin-bottom: 14px; 
+            border-radius: 6px; 
+            text-align: center;
+        }
+
+        .exam-row { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border: 1px solid var(--card-border); 
+            padding: 10px 12px; 
+            margin-bottom: 8px; 
+            border-radius: 6px; 
+            border-left: 4px solid var(--maroon); 
+            background: #fafafa; 
+        }
+
+        .sub-type { 
+            font-size: 11px; 
+            font-weight: 800; 
+            color: var(--maroon); 
+            text-transform: uppercase; 
+        }
+
+        .sub-title-name {
+            font-size: 12px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-top: 2px;
+        }
+
+        .exam-date { 
+            font-size: 14px; 
+            font-weight: 800; 
+            color: #0f172a; 
+            margin-top: 2px; 
+        }
+
+        .badge { 
+            padding: 3px 8px; 
+            border-radius: 4px; 
+            font-size: 10px; 
+            font-weight: 700; 
+            text-transform: uppercase; 
+            display: inline-block; 
+        }
+
+        .sit-1st { background: #dcfce7; color: #15803d; }
+        .sit-2nd { background: #fef3c7; color: #b45309; }
+
+        .instructions-box {
+            margin-top: 14px;
+            background: #fffbe3;
+            border: 1px solid #fde047;
+            border-radius: 6px;
+            padding: 12px;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+        }
+
+        .instructions-title {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #854d0e;
+            margin-bottom: 8px;
+            border-bottom: 1px dashed #facc15;
+            padding-bottom: 4px;
+        }
+
+        .instruction-item {
+            margin-bottom: 8px;
+        }
+
+        .instruction-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .inst-heading {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #713f12;
+            display: block;
+        }
+
+        .inst-text {
+            font-size: 10px;
+            color: #854d0e;
+            line-height: 1.4;
+            font-weight: 500;
+            margin-top: 1px;
+            display: block;
+        }
+
+        .dl-btn { 
+            display: none; 
+            width: 100%; 
+            background: var(--accent-green); 
+            color: white; 
+            border: none; 
+            padding: 12px; 
+            border-radius: 6px; 
+            font-weight: 700; 
+            margin-top: 15px; 
+            cursor: pointer; 
+            font-size: 15px; 
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;" oncopy="return false;" oncut="return false;" ondragstart="return false;" ondrop="return false;">
+
+<div class="main-card">
+    <div class="app-title-container">
+        <div class="app-title">LNMU Semester-IV Routine</div>
+        <div class="app-subtitle">Session: 2024-2028 (B.A. / B.Sc. / B.Com.)</div>
+    </div>
+    
+    <!-- 1. DISTRICT SELECTION -->
+    <label>1. Select Study District <span class="req">*</span>:</label>
+    <select id="userDistrict" onchange="loadDistrictColleges()">
+        <option value="">-- Choose District --</option>
+        <option value="Darbhanga">Darbhanga</option>
+        <option value="Madhubani">Madhubani</option>
+        <option value="Samastipur">Samastipur</option>
+        <option value="Begusarai">Begusarai</option>
+    </select>
+
+    <!-- 2. COLLEGE SELECTION (DYNAMIC SEARCH) -->
+    <label>2. Search & Select Your Study College <span class="req">*</span>:</label>
+    <input list="collegeList" id="userCollege" placeholder="First select district above..." autocomplete="off" disabled>
+    <datalist id="collegeList"></datalist>
+
+    <label>3. Stream <span class="req">*</span>:</label>
+    <select id="userStream" onchange="filterAll()">
+        <option value="">-- Choose Stream --</option>
+        <option value="B.A.">B.A. (Arts)</option>
+        <option value="B.Sc.">B.Sc. (Science)</option>
+        <option value="B.Com.">B.Com. (Commerce)</option>
+    </select>
+
+    <label>4. Major Subject <span class="req">*</span>:</label>
+    <select id="majorSub" onchange="filterMinor()"><option value="">-- Select Stream First --</option></select>
+    
+    <label>5. Minor (MIC-4) Subject <span class="req">*</span>:</label>
+    <select id="minorSub"><option value="">-- Select Stream First --</option></select>
+
+    <label>6. AEC Subject <span class="req">*</span>:</label>
+    <select id="aecSub"><option value="">-- Select Stream First --</option></select>
+
+    <button class="gen-btn" onclick="generateRoutine()">Generate Card</button>
+
+    <div id="routine-image">
+        <div class="card-header">
+            <img src="https://raw.githubusercontent.com/FutureWithShivamBR34/WhatsApp-/00b4b221a93ab04994b939ab04349550e12109e2/LNMU-LOGO.png" alt="LNMU Logo" class="header-logo">
+            
+            <div class="header-text">
+                <div style="font-size:14px; font-weight:800; letter-spacing: 0.5px;">LALIT NARAYAN MITHILA UNIVERSITY</div>
+                <div id="cardStreamSession" style="font-size:10.5px; margin-top:2px; font-weight: 700; color: #fef08a;">Semester-IV (Session: 2024-28) Exam</div>
+            </div>
+            
+            <img src="https://raw.githubusercontent.com/FutureWithShivamBR34/WhatsApp-/00b4b221a93ab04994b939ab04349550e12109e2/LNMU-LOGO.png" alt="LNMU Logo" class="header-logo">
+        </div>
+        
+        <div class="card-body">
+            <div class="memo-bar">
+                <span>Memo No: XC/13516-13643/26</span>
+                <span>Date: 01.08.2026</span>
+            </div>
+
+            <div class="centre-box">
+                <div style="font-size:9px; font-weight:800; color:var(--maroon); text-transform: uppercase;">EXAMINATION CENTRE:</div>
+                <div id="displayCentre" style="font-size:13.5px; font-weight:700; color:#1e293b; margin-top: 2px;"></div>
+            </div>
+
+            <div id="list-content"></div>
+
+            <div class="instructions-box">
+                <div class="instructions-title">📌 परीक्षार्थियों के लिए आवश्यक निर्देश:</div>
+                
+                <div class="instruction-item">
+                    <span class="inst-heading">1. एडमिट कार्ड:</span>
+                    <span class="inst-text">एडमिट कार्ड का प्रिंट-आउट निकालकर अपने कॉलेज के प्रिंसिपल से हस्ताक्षर एवं मुहर लगवाना अनिवार्य है। बिना इसके परीक्षा हॉल में प्रवेश नहीं मिलेगा।</span>
+                </div>
+                
+                <div class="instruction-item">
+                    <span class="inst-heading">2. अनुशासन:</span>
+                    <span class="inst-text">परीक्षा हॉल में शोर-शराबा, अनुचित व्यवहार या मोबाइल/इलेक्ट्रॉनिक उपकरण वर्जित हैं। अनुशासन तोड़ने पर कड़ी कार्रवाई हो सकती है।</span>
+                </div>
+
+                <div class="instruction-item">
+                    <span class="inst-heading">3. रिपोर्टिंग समय:</span>
+                    <span class="inst-text">परीक्षा केंद्र पर 30-60 मिनट पहले पहुँचें। (1st Sitting: 09:30 AM - 12:30 PM | 2nd Sitting: 01:30 PM - 04:30 PM | AEC: 10:00 AM - 12:00 PM / 02:00 PM - 04:00 PM)।</span>
+                </div>
+            </div>
+
+            <div style="margin-top:14px; font-size:10px; color:#64748b; text-align:center; font-weight:700; border-top:1px solid #e2e8f0; padding-top:8px;">FutureWithShivamBR34</div>
+        </div>
+    </div>
+    
+    <button id="downloadBtn" class="dl-btn" onclick="downloadPNG()">Download PNG Card</button>
+</div>
+
+<script>
+    // SECURITY LOCKS
+    document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+    document.addEventListener('keydown', function(e) {
+        if (e.keyCode === 123 || (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) || (e.ctrlKey && (e.keyCode === 85 || e.keyCode === 83 || e.keyCode === 65 || e.keyCode === 67))) {
+            e.preventDefault();
+            return false;
+        }
+    });
+
+    setInterval(function() {
+        (function() {
+            function blockDevTools(i) {
+                if (("" + i / i).length !== 1 || i % 20 === 0) { (function() {}).constructor("debugger")(); }
+                else { (function() {}).constructor("debugger")(); }
+                blockDevTools(++i);
+            }
+            try { blockDevTools(0); } catch (e) {}
+        })();
+    }, 1000);
+
+    // DISTRICT WISE COLLEGES DATA
+    const collegeData = {
+        "Darbhanga": [
+            { name: "K.S. College, Laheriasarai, Darbhanga", centre: "M.L.S.M. College, Darbhanga" },
+            { name: "C.M. Sc. College, Darbhanga", centre: "M.L.S.M. College, Darbhanga" },
+            { name: "J.N. College, Nehra, Darbhanga", centre: "Bahera College, Bahera, Darbhanga" },
+            { name: "Sub. Divisional Degree College, Benipur, Darbhanga", centre: "Bahera College, Bahera, Darbhanga" },
+            { name: "R.J.D.S. College, Lagma, Darbhanga", centre: "Bahera College, Bahera, Darbhanga" },
+            { name: "M.L.S.M. College, Darbhanga", centre: "C.M. College, Darbhanga" },
+            { name: "Remaining Other Colleges of Darbhanga District", centre: "C.M. College, Darbhanga" },
+            { name: "N. Jha Mahila College, Laheriasarai, Darbhanga", centre: "M.R.M. College, Darbhanga" },
+            { name: "M.M. College, Azamnagar, Darbhanga", centre: "M.R.M. College, Darbhanga" },
+            { name: "C. M. College, Darbhanga", centre: "Marwari College, Darbhanga" },
+            { name: "M.G. College, Darbhanga", centre: "N. Jha Mahila College, Laheriasarai, Darbhanga" },
+            { name: "M.R.M. College, Darbhanga", centre: "M.K. College, Laheriasarai, Darbhanga" },
+            { name: "B.M.A. Baheri, Darbhanga", centre: "J.K. College, Biraul, Darbhanga" },
+            { name: "Bahera College, Bahera, Darbhanga", centre: "J.K. College, Biraul, Darbhanga" },
+            { name: "S.B. College, Padari, Darbhanga", centre: "J.K. College, Biraul, Darbhanga" },
+            { name: "J.D. College, Korthu, Darbhanga", centre: "J.K. College, Biraul, Darbhanga" },
+            { name: "M.K.S. College, Trimuhan, Chandauna, Darbhanga", centre: "M.G. College, Darbhanga" },
+            { name: "M.M.T.M. College, Darbhanga", centre: "M.G. College, Darbhanga" },
+            { name: "J.K. College, Biraul, Darbhanga", centre: "Sub. Div. Govt. Degree College, Benipur" },
+            { name: "A.M.M. College, Benipur, Darbhanga", centre: "Sub. Div. Govt. Degree College, Benipur" },
+            { name: "R.B.J. College, Bela, Darbhanga", centre: "M.M.T.M. College, Darbhanga" },
+            { name: "Millat College, L.Sarai, Darbhanga", centre: "R.B.J. College, Bela, Darbhanga" },
+            { name: "L.C.S. College, Darbhanga", centre: "Millat College, Laheriasarai, Darbhanga" },
+            { name: "M.R.S.M. College, Anandpur, Darbhanga", centre: "Millat College, Laheriasarai, Darbhanga" },
+            { name: "M.K. College, Laheriasarai, Darbhanga", centre: "L.C.S. College, Darbhanga" },
+            { name: "Marwari College, Darbhanga", centre: "K.S. College, L.Sarai, Darbhanga" },
+            { name: "Q.A.D. College, Jale, Darbhanga", centre: "Mithila Mahila College, Azamnagar, Darbhanga" }
+        ],
+        "Madhubani": [
+            { name: "J.M.D.P.L.M. College, Madhubani", centre: "R.K. College, Madhubani" },
+            { name: "D.B. College, Jainagar, Madhubani", centre: "R.K. College, Madhubani" },
+            { name: "A.H.S.A. College, Madhubani", centre: "R.K. College, Madhubani" },
+            { name: "R.N. College, Pandaul, Madhubani", centre: "R.K. College, Madhubani" },
+            { name: "Remaining Other Colleges of Madhubani District", centre: "R.K. College, Madhubani" },
+            { name: "J.D.G.S. Mahila College, Jainagar, Madhubani", centre: "V.S.J. College, Rajnagar, Madhubani" },
+            { name: "S.M.J. College, Khajedih, Madhubani", centre: "V.S.J. College, Rajnagar, Madhubani" },
+            { name: "R.K. College, Madhubani", centre: "J.N. College, Madhubani" },
+            { name: "J.N. College, Madhubani", centre: "D.N.Y. College, Madhubani" },
+            { name: "R.N.J.D. College, Madhwapur, Madhubani", centre: "D.N.Y. College, Madhubani" },
+            { name: "D.N.Y. College, Madhubani", centre: "A.H.S.A. College, Madhubani" },
+            { name: "B.M. College, Rahika, Madhubani", centre: "A.H.S.A. College, Madhubani" },
+            { name: "C.M.B. College, Deorh Ghoghardiha, Madhubani", centre: "Lootan Jha College, Nanaur, Madhubani" },
+            { name: "L.N.J. College, Jhanjharpur, Madhubani", centre: "R.N. College, Pandaul, Madhubani" },
+            { name: "V.S.J. College, Rajnagar, Madhubani", centre: "J.M.D.P.L.M. College, Madhubani" },
+            { name: "Lutan Jha College, Nanaur, Madhubani", centre: "P.L.M. College, Jhanjharpur, Madhubani" },
+            { name: "S.N.K.M. College, Bhairavasthan, Madhubani", centre: "P.L.M. College, Jhanjharpur, Madhubani" },
+            { name: "H.P.S. College, Madhepur, Madhubani", centre: "L.N.J. College, Jhanjharpur, Madhubani" },
+            { name: "P.L.M. College, Jhanjharpur, Madhubani", centre: "L.N.J. College, Jhanjharpur, Madhubani" },
+            { name: "C.M.J. College, Donwarihat, Khutauna, Madhubani", centre: "P.D.K.J. College, Andhrathadhi, Madhubani" },
+            { name: "P.D.K.J. College, Andharathadhi, Madhubani", centre: "S.N.K.M. College, Bhairavasthan, Madhubani" },
+            { name: "M.L.S. College, Sarisabpahi, Madhubani", centre: "S.N.K.M. College, Bhairavasthan, Madhubani" },
+            { name: "K.V.Sc. College, Uchchaith, Benipatti, Madhubani", centre: "B.M. College, Rahika, Madhubani" },
+            { name: "Hari Anand College, Akour, Benipatti, Madhubani", centre: "B.M. College, Rahika, Madhubani" }
+        ],
+          "Samastipur": [
+{ name: "Samastipur College, Samastipur", centre: "B.R.B. College, Samastipur" },
+            { name: "U.P. College, Pusa, Samastipur", centre: "Dr. L.K.V.D. College, Tajpur, Samastipur" },
+            { name: "G.K.P.D. College, Karpurigram, Samastipur", centre: "Dr. L.K.V.D. College, Tajpur, Samastipur" },
+            { name: "A.N.D. College, Sahpurpatori, Samastipur", centre: "R.B. College, Dalsingsarai, Samastipur" },
+            { name: "B.R.K.C. College, Jitwarpur, Kumharia, Mushrigharari, Samastipur", centre: "R.B. College, Dalsingsarai, Samastipur" },
+            { name: "R.B. College, Dalsingsarai, Samastipur", centre: "K.S.R. College, Sarairanjan, Samastipur" },
+            { name: "Women's College, Samastipur", centre: "Samastipur College, Samastipur" },
+            { name: "Remaining Other Colleges of Samastipur District", centre: "Samastipur College, Samastipur" },
+            { name: "Dr. L.K.V.D. College, Tajpur, Samastipur", centre: "B.R.K.C. College, Jitwarpur, Samastipur" },
+            { name: "Sant Kabir College, Samastipur", centre: "B.R.K.C. College, Jitwarpur, Samastipur" },
+            { name: "R.B.S. College, Andaur, Samastipur", centre: "A.N. D. College, Sahpurpatori, Samastipur" },
+            { name: "R.L.S.R.S.M.D. College, Shivajinagar, Samastipur", centre: "S.K. College, Thatiya, Samastipur" },
+            { name: "B.R.B. College, Samastipur", centre: "B.V.K.V. College, Rampur, Dudhpura, Samastipur" },
+            { name: "D.B.K.N. College, Narhan, Samastipur", centre: "U.R. College, Rosera, Samastipur" },
+            { name: "S.M.R.C.K. College, Samastipur", centre: "R.N.A.R. College, Samastipur" },
+            { name: "U.R. College, Rosera, Samastipur", centre: "Bhardwaj College, Sakarpura, Hasanpur Road" },
+            { name: "R.N.A.R. College, Samastipur", centre: "G.K.P.D. College, Karpoorigram, Samastipur" },
+            { name: "G.M.R.D. College, Mohanpur, Samastipur", centre: "R.B.S. College, Andaur, Samastipur" },
+            { name: "C.R. College, Kisanpur, Samastipur", centre: "Women's College, Samastipur" },
+            { name: "B.V.K.V. College, Rampur, Dudhpura, Samastipur", centre: "Women's College, Samastipur" },
+            { name: "M.N.D. College, Chandauli, Samastipur", centre: "Women's College, Samastipur" },
+            { name: "K.S.R. College, Sarairanjan, Samastipur", centre: "M.N.D. College, Chandauli, Samastipur" },
+            { name: "S.K. College, Thatia, Rosera, Samastipur", centre: "Rajmata Dr. Sangeeta Roy Degree College, Bakhri" },
+            { name: "Bhardwaj College, Sakarpura, Hasanpur Road", centre: "Rajmata Dr. Sangeeta Roy Degree College, Bakhri" },
+            { name: "R.I.H.E. College, Birauli, Samastipur", centre: "U.P. College, Pusa, Samastipur" }
+        ],
+        "Begusarai": [
+            { name: "S.K.M. College, Begusarai", centre: "G.D. College, Begusarai" },
+            { name: "Remaining Other Colleges of Begusarai District", centre: "G.D. College, Begusarai" },
+            { name: "M.R.J.D. College, Vishnupur, Begusarai", centre: "S.B.S.S. College, Begusarai" },
+            { name: "R.C.S.S. College, Bihat, Begusarai", centre: "R.B.S. College, Teyai, Begusarai" },
+            { name: "A.P.S.M. College, Barauni, Begusarai", centre: "R.C.S.S. College, Bihat, Begusarai" },
+            { name: "R.B.S. College, Teyai, Begusarai", centre: "A.P.S.M. College, Barauni, Begusarai" },
+            { name: "S.B.S.S. College, Begusarai", centre: "R.C.S. College, Manjhaul, Begusarai" },
+            { name: "R.C.S. College, Manjhaul, Begusarai", centre: "S.K.M. College, Begusarai" },
+            { name: "G.D. College, Begusarai", centre: "M.R.J.D. College, Begusarai" }
+        ]
+    };
+
+    // DYNAMIC COLLEGE LOAD FUNCTION
+    function loadDistrictColleges() {
+        const dist = document.getElementById("userDistrict").value;
+        const clgInput = document.getElementById("userCollege");
+        const dl = document.getElementById("collegeList");
+        
+        dl.innerHTML = "";
+        clgInput.value = "";
+
+        if (dist && collegeData[dist]) {
+            clgInput.disabled = false;
+            clgInput.placeholder = "Type to search college name...";
+            collegeData[dist].forEach(col => {
+                let opt = document.createElement("option");
+                opt.value = col.name;
+                opt.setAttribute("data-centre", col.centre);
+                dl.appendChild(opt);
+            });
+        } else {
+            clgInput.disabled = true;
+            clgInput.placeholder = "First select district above...";
+        }
+    }
+
+    const allSubjects = {
+        "B.A.": {
+            major: [
+                {t:"History (Group A)", v:"A", name:"History"},
+                {t:"L.S.W. (Group A)", v:"A", name:"L.S.W."},
+                {t:"Persian (Group A)", v:"A", name:"Persian"},
+                {t:"Anthropology (Group A)", v:"A", name:"Anthropology"},
+                {t:"Sanskrit (Group B)", v:"B", name:"Sanskrit"},
+                {t:"Maithili (Group B)", v:"B", name:"Maithili"},
+                {t:"Geography (Group C)", v:"C", name:"Geography"},
+                {t:"Philosophy (Group C)", v:"C", name:"Philosophy"},
+                {t:"Economics (Group C)", v:"C", name:"Economics"},
+                {t:"Hindi (Group D)", v:"D", name:"Hindi"},
+                {t:"Sociology (Group D)", v:"D", name:"Sociology"},
+                {t:"Urdu (Group D)", v:"D", name:"Urdu"},
+                {t:"R.Economics (Group D)", v:"D", name:"R.Economics"},
+                {t:"A.I.H. & C (Group D)", v:"D", name:"A.I.H. & C"},
+                {t:"Political Science (Group D)", v:"D", name:"Political Science"},
+                {t:"Psychology (Group E)", v:"E", name:"Psychology"},
+                {t:"English (Group E)", v:"E", name:"English"},
+                {t:"Music & Dramatics (Group E)", v:"E", name:"Music & Dramatics"},
+                {t:"Home Science (Group F)", v:"F", name:"Home Science"}
+            ],
+            minor: [
+                {t:"History", d:"21.08.2026", s:"1st"},
+                {t:"Anthropology", d:"21.08.2026", s:"1st"},
+                {t:"R.Economics", d:"21.08.2026", s:"1st"},
+                {t:"Maithili", d:"21.08.2026", s:"1st"},
+                {t:"Sanskrit", d:"21.08.2026", s:"2nd"},
+                {t:"Urdu", d:"21.08.2026", s:"2nd"},
+                {t:"Economics", d:"21.08.2026", s:"2nd"},
+                {t:"Persian", d:"22.08.2026", s:"1st"},
+                {t:"A.I.H.", d:"22.08.2026", s:"1st"},
+                {t:"Sociology", d:"22.08.2026", s:"1st"},
+                {t:"L.S.W.", d:"22.08.2026", s:"1st"},
+                {t:"Philosophy", d:"22.08.2026", s:"1st"},
+                {t:"Geography", d:"22.08.2026", s:"1st"},
+                {t:"English", d:"22.08.2026", s:"2nd"},
+                {t:"Hindi", d:"22.08.2026", s:"2nd"},
+                {t:"Consumer Behaviour", d:"22.08.2026", s:"2nd"},
+                {t:"Psychology", d:"25.08.2026", s:"1st"},
+                {t:"Home Science", d:"25.08.2026", s:"2nd"},
+                {t:"Political Science", d:"25.08.2026", s:"2nd"}
+            ],
+            aec: [
+                {t:"NCC", v:"AEC_NCC"},
+                {t:"NSS", v:"AEC_NSS"}
+            ]
+        },
+        "B.Sc.": {
+            major: [
+                {t:"Zoology (Group C)", v:"C", name:"Zoology"},
+                {t:"Botany (Group D)", v:"D", name:"Botany"},
+                {t:"Physics (Group E)", v:"E", name:"Physics"},
+                {t:"Chemistry (Group F)", v:"F", name:"Chemistry"},
+                {t:"Mathematics (Group F)", v:"F", name:"Mathematics"}
+            ],
+            minor: [
+                {t:"Zoology", d:"21.08.2026", s:"2nd"},
+                {t:"Chemistry", d:"22.08.2026", s:"2nd"},
+                {t:"Mathematics", d:"25.08.2026", s:"1st"},
+                {t:"Physics", d:"25.08.2026", s:"1st"},
+                {t:"Botany", d:"25.08.2026", s:"2nd"}
+            ],
+            aec: [
+                {t:"NCC", v:"AEC_NCC"},
+                {t:"NSS", v:"AEC_NSS"}
+            ]
+        },
+        "B.Com.": {
+            major: [
+                {t:"Account (Group B)", v:"B", name:"Account"},
+                {t:"H.R.M. (Group B)", v:"B", name:"H.R.M."},
+                {t:"Marketing (Group B)", v:"B", name:"Marketing"}
+            ],
+            minor: [
+                {t:"Industrial Relations", d:"22.08.2026", s:"2nd"},
+                {t:"Management Accounting", d:"22.08.2026", s:"2nd"}
+            ],
+            aec: [
+                {t:"NCC", v:"AEC_NCC"},
+                {t:"NSS", v:"AEC_NSS"}
+            ]
+        }
+    };
+
+    const scheduleSem4 = {
+        m: {
+            "A":["10.08.2026","1st","13.08.2026","1st","18.08.2026","1st"],
+            "B":["10.08.2026","2nd","13.08.2026","2nd","18.08.2026","2nd"],
+            "C":["11.08.2026","1st","14.08.2026","1st","19.08.2026","1st"],
+            "D":["11.08.2026","2nd","14.08.2026","2nd","19.08.2026","2nd"],
+            "E":["12.08.2026","1st","17.08.2026","1st","20.08.2026","1st"],
+            "F":["12.08.2026","2nd","17.08.2026","2nd","20.08.2026","2nd"]
+        }
+    };
+function filterAll() {
+        const s = document.getElementById("userStream").value;
+        let elMajor = document.getElementById("majorSub");
+        let elAec = document.getElementById("aecSub");
+
+        elMajor.innerHTML = '<option value="">-- Choose Subject --</option>';
+        elAec.innerHTML = '<option value="">-- Choose Subject --</option>';
+
+        if(s && allSubjects[s]) { 
+            allSubjects[s].major.forEach(i => elMajor.add(new Option(i.t, i.v)));
+            allSubjects[s].aec.forEach(i => elAec.add(new Option(i.t, i.v)));
+        }
+        
+        filterMinor();
+    }
+
+    function filterMinor() {
+        const s = document.getElementById("userStream").value;
+        const mjIndex = document.getElementById("majorSub").selectedIndex;
+        let elMinor = document.getElementById("minorSub");
+
+        elMinor.innerHTML = '<option value="">-- Choose Subject --</option>';
+
+        if(s && allSubjects[s]) {
+            let selectedMajorName = (mjIndex > 0) ? allSubjects[s].major[mjIndex-1].name.trim().toLowerCase() : "";
+
+            allSubjects[s].minor.forEach(item => {
+                let minorName = item.t.trim().toLowerCase();
+                if (minorName !== selectedMajorName) {
+                    elMinor.add(new Option(item.t, item.t));
+                }
+            });
+        }
+    }
+
+    function generateRoutine() {
+        const distVal = document.getElementById("userDistrict").value;
+        const clgVal = document.getElementById("userCollege").value.trim();
+        const s = document.getElementById("userStream").value;
+        const mjIndex = document.getElementById("majorSub").selectedIndex;
+        const miIndex = document.getElementById("minorSub").selectedIndex;
+        const aecIndex = document.getElementById("aecSub").selectedIndex;
+
+        if(!distVal || !clgVal || !s || mjIndex <= 0 || miIndex <= 0 || aecIndex <= 0) {
+            return alert("Sabhi fields mandatory (*) hain! Kripya sabhi options chuney.");
+        }
+
+        let centre = "";
+        const options = document.querySelectorAll("#collegeList option");
+        options.forEach(opt => {
+            if(opt.value === clgVal) {
+                centre = opt.getAttribute("data-centre");
+            }
+        });
+
+        const mjVal = document.getElementById("majorSub").value;
+        const mjText = allSubjects[s].major[mjIndex-1].name;
+        
+        const selectedMinorName = document.getElementById("minorSub").value;
+        const selectedMinorObj = allSubjects[s].minor.find(m => m.t === selectedMinorName);
+        
+        const selectedAecText = document.getElementById("aecSub").options[aecIndex].text;
+
+        document.getElementById("cardStreamSession").innerText = `${s} Semester-IV (Session: 2024-28) Exam`;
+        document.getElementById("displayCentre").innerText = centre || "N/A (Check Notice Board)";
+        
+        let html = rowHTML("Major (Paper - V)", mjText, scheduleSem4.m[mjVal][0], scheduleSem4.m[mjVal][1]);
+        html += rowHTML("Major (Paper - VI)", mjText, scheduleSem4.m[mjVal][2], scheduleSem4.m[mjVal][3]);
+        html += rowHTML("Major (Paper - VII)", mjText, scheduleSem4.m[mjVal][4], scheduleSem4.m[mjVal][5]);
+        
+        if(selectedMinorObj) {
+            html += rowHTML("Minor Subject", selectedMinorObj.t, selectedMinorObj.d, selectedMinorObj.s);
+        }
+        
+        let aecDate = "27.08.2026";
+        let aecSit = "1st";
+
+        if(selectedAecText === "NCC") {
+            if(s === "B.A.") {
+                if(mjVal === 'A' || mjVal === 'B') { aecDate = "27.08.2026"; aecSit = "1st"; }
+                else if(mjVal === 'C' || mjVal === 'D') { aecDate = "27.08.2026"; aecSit = "2nd"; }
+                else if(mjVal === 'E' || mjVal === 'F') { aecDate = "29.08.2026"; aecSit = "1st"; }
+            } else {
+                aecDate = "29.08.2026"; aecSit = "2nd";
+            }
+        } else if(selectedAecText === "NSS") {
+            if(mjVal === 'A' || mjVal === 'B' || mjVal === 'C') { aecDate = "31.08.2026"; aecSit = "1st"; }
+            else { aecDate = "31.08.2026"; aecSit = "2nd"; }
+        }
+
+        html += rowHTML("AEC Subject", selectedAecText, aecDate, aecSit, true);
+
+        document.getElementById("list-content").innerHTML = html;
+        document.getElementById("routine-image").style.display = "block";
+        document.getElementById("downloadBtn").style.display = "block";
+    }
+
+    function rowHTML(pType, pName, d, s, isAEC = false) { 
+        let b = s.includes("1st") ? "sit-1st" : "sit-2nd";
+        let time = isAEC ? (s.includes("1st") ? "10:00 AM - 12:00 PM" : "02:00 PM - 04:00 PM") : (s.includes("1st") ? "09:30 AM - 12:30 PM" : "01:30 PM - 04:30 PM");
+        return `<div class="exam-row">
+            <div>
+                <div class="sub-type">${pType}</div>
+                <div class="sub-title-name">${pName}</div>
+                <div class="exam-date">${d}</div>
+            </div>
+            <div style="text-align:right;">
+                <span class="badge ${b}">${s} Sitting</span>
+                <div style="font-size:9px; margin-top:4px; color:#64748b; font-weight:700;">${time}</div>
+            </div>
+        </div>`;
+    }
+
+    function downloadPNG() {
+        html2canvas(document.getElementById("routine-image"), { scale: 3, useCORS: true }).then(canvas => {
+            const link = document.createElement('a'); 
+            link.download = 'LNMU_Sem4_Routine_Card.png'; 
+            link.href = canvas.toDataURL(); 
+            link.click();
+        });
+    }
+</script>
+</body>
+</html>
